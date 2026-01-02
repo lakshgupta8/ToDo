@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  /* Common Gold - Metallic/Luxury feel */
+  --color-gold-300: #fcd34d;
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #f59e0b;
+  --color-gold-600: #d97706;
+  --color-gold-glow: rgba(245, 158, 11, 0.4);
+
+  /* Light Theme Colors (White & Gold) */
+  --bg-primary-light: #f8fafc; /* Slate 50 */
+  --bg-secondary-light: #ffffff;
+  --text-primary-light: #0f172a; /* Slate 900 */
+  --text-secondary-light: #475569; /* Slate 600 */
+  --border-light: #e2e8f0; /* Slate 200 */
+
+  /* Dark Theme Colors (Black & Gold) */
+  --bg-primary-dark: #09090b; /* Zinc 950 - strict dark */
+  --bg-secondary-dark: #18181b; /* Zinc 900 */
+  --text-primary-dark: #fafafa; /* Zinc 50 */
+  --text-secondary-dark: #a1a1aa; /* Zinc 400 */
+  --border-dark: #27272a; /* Zinc 800 */
+}
+
+@theme {
+  --color-gold-300: var(--color-gold-300);
+  --color-gold-400: var(--color-gold-400);
+  --color-gold-500: var(--color-gold-500);
+  --color-gold-600: var(--color-gold-600);
+  
+  --color-bg-primary: var(--bg-primary-light);
+  --color-bg-secondary: var(--bg-secondary-light);
+  --color-text-primary: var(--text-primary-light);
+  --color-text-secondary: var(--text-secondary-light);
+  --color-border-color: var(--border-light);
+
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+}
+
+/* Apply variables based on class */
+.dark {
+  --color-bg-primary: var(--bg-primary-dark);
+  --color-bg-secondary: var(--bg-secondary-dark);
+  --color-text-primary: var(--text-primary-dark);
+  --color-text-secondary: var(--text-secondary-dark);
+  --color-border-color: var(--border-dark);
+}
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 5px var(--color-gold-glow), 0 0 10px var(--color-gold-glow);
+  }
+  to {
+    box-shadow: 0 0 10px var(--color-gold-500), 0 0 20px var(--color-gold-glow);
+  }
+}
+
+/* Utility classes for consistency */
+.btn-gold {
+  @apply bg-gold-500 text-white px-4 py-2 rounded-lg hover:bg-gold-600 transition-colors font-medium shadow-md shadow-gold-500/20 active:scale-95 cursor-pointer;
+}
+
+.input-base {
+  @apply bg-transparent px-4 py-2 border border-border-color focus:border-gold-500 rounded-lg focus:outline-hidden focus:ring-1 focus:ring-gold-500 w-full transition-all;
+}
+
+.card-base {
+  @apply bg-bg-secondary shadow-xs p-4 border border-border-color rounded-xl;
+}
